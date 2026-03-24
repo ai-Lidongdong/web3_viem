@@ -1,0 +1,51 @@
+specVersion: 1.0.0
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: Messenger
+    network: sepolia
+    source:
+      address: "0x3b276484b9b4A0418B244E4737a06dbb93aabED6"  # 部署后替换
+      abi: Messenger
+      startBlock: 0
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Message
+        - Tip
+        - Stats
+      abis:
+        - name: Messenger
+          file: ../contract/artifacts/contracts/Messenger.sol/Messenger.json
+      eventHandlers:
+        - event: MessagePosted(indexed address,indexed uint256,string,uint256,uint256)
+          handler: handleMessagePosted
+        - event: MessageTipped(indexed uint256,indexed address,uint256,uint256)
+          handler: handleMessageTipped
+      file: ./src/mapping.ts
+  
+  - kind: ethereum
+    name: Comment
+    network: sepolia
+    source:
+      address: "0x46c4F3B49109E13A113F10025Ee177d27dEBb3b9"  # 部署后替换
+      abi: Comment
+      startBlock: 0
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Comment
+      abis:
+        - name: Comment
+          file: ../contract/artifacts/contracts/Comment.sol/Comment.json
+      eventHandlers:
+        - event: CommentPosted(indexed uint256,string)
+          handler: handleCommentPosted
+      file: ./src/comment.ts

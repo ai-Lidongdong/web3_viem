@@ -1,0 +1,6 @@
+{
+  "WrappedNftModule#WrappedNft": "0x6493b48607672121D52470F8353327eB91e3d46b",
+  "NFTPoolBurnAndMintModule#NFTPoolBurnAndMint": "0x9BD46c0219240d7b69Bfdc21eC808C3FB5FA5071",
+  "ReceiveMessageModule#ReceiveMessage": "0x5cBc7a8D9429B70B99A1E87d38883E17074A9a80",
+  "AcknowledgerModule#Acknowledger": "0xb8478FeEDfa9de80870270A533Ee5554B9e20122"
+}

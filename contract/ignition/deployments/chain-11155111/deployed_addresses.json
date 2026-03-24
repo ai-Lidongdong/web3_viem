@@ -1,0 +1,9 @@
+{
+  "SourceNftModule#SourceNft": "0x788D3d3A01c7995B915FEfeBf660AC8134c12705",
+  "NFTPoolLockAndReleaseModule#NFTPoolLockAndRelease": "0xd3E8ed135E4e8867A945354d3026335540F9f9AF",
+  "SendMessageModule#SendMessage": "0x8899A7D32A11c07a4e64AAb404364Ceb5829A877",
+  "MessageTrackerModule#MessageTracker": "0x45b99183ecd30ADB4b34a4c7FE6eB5dEe24452eB",
+  "OracleModule#Oracle": "0xdE90078C5791f2a86A12877c10a6447F929D80b4",
+  "FeedsDataModule#FeedsData": "0x7AB19e81477258036994564DFC2C6346E200bAf8",
+  "FeedsModule#Feeds": "0x6F2435FA423F9a3a7d49eD07248a6Dd1b855437E"
+}

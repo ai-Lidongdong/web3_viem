@@ -1,0 +1,37 @@
+type Message @entity(immutable: false) {
+  id: ID!                   # 唯一标识符，格式: "message-{id}"
+  messageId: BigInt!        # 合约中的messageId
+  sender: Bytes!            # 发送者地址
+  content: String!          # 留言内容
+  timestamp: BigInt!        # 时间戳
+  totalTips: BigInt!        # 总打赏金额
+  tips: [Tip!] @derivedFrom(field: "message")  # 关联的打赏记录
+  blockNumber: BigInt!      # 区块号
+  transactionHash: Bytes!   # 交易哈希
+}
+
+type Tip @entity(immutable: false) {
+  id: ID!                   # 格式: "tip-{txHash}-{logIndex}"
+  message: Message!         # 关联的留言
+  tipper: Bytes!            # 打赏者地址
+  amount: BigInt!           # 打赏金额
+  timestamp: BigInt!        # 时间戳
+  transactionHash: Bytes!   # 交易哈希
+}
+
+# 聚合统计数据
+type Stats @entity(immutable: false) {
+  id: ID!                   # 固定为 "global-stats"
+  totalMessages: BigInt!    # 总留言数
+  totalTips: BigInt!        # 总打赏金额
+  uniqueSenders: BigInt!    # 唯一发送者数量
+}
+
+# 测试数据
+type Comment @entity(immutable: false) {
+  id: ID!                 # 固定为 "global-stats"
+  textId: BigInt!        # 合约中的messageId
+  text: String!             # 文本内容
+  blockNumber: BigInt!      # 区块号
+  transactionHash: Bytes!   # 交易哈希
+}
